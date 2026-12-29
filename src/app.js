@@ -1,4 +1,5 @@
 const names = ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+const prayerIndices = [0, 2, 3, 4, 5]; // Sunrise is not a salah.
 const symbols = ['☼','◉','☀','◒','☾','✦'];
 let schedule = [];
 let nextIndex = 0;
@@ -16,6 +17,9 @@ function todayAt(time) {
   const [h,m] = cleanTime(time).split(':').map(Number);
   const d = new Date(); d.setHours(h,m,0,0); return d;
 }
+function nextPrayerIndex(now = new Date()) {
+  return prayerIndices.find(index => schedule[index]?.date > now) ?? prayerIndices[0];
+}
 function renderDate() {
   const now = new Date();
   $('weekday').textContent = now.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase();
@@ -31,14 +35,14 @@ function renderPrayerCards() {
 function tick() {
   if (!schedule.length) return;
   const now = new Date();
-  let target = schedule[nextIndex]?.date;
-  if (!target || target <= now) {
-    nextIndex = schedule.findIndex(p => p.date > now);
-    if (nextIndex < 0) nextIndex = 0;
-    target = schedule[nextIndex].date;
-    if (target <= now) target = new Date(target.getTime()+86400000);
-    renderPrayerCards();
+  const previousIndex = nextIndex;
+  nextIndex = nextPrayerIndex(now);
+  let target = schedule[nextIndex].date;
+  if (target <= now) {
+    target = new Date(target);
+    target.setDate(target.getDate() + 1);
   }
+  if (previousIndex !== nextIndex) renderPrayerCards();
   const diff = Math.max(0,target-now);
   const hours = Math.floor(diff/3600000), minutes = Math.floor(diff%3600000/60000), seconds = Math.floor(diff%60000/1000);
   $('countdown').textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
@@ -46,9 +50,9 @@ function tick() {
 }
 async function loadTimes() {
   const city = localStorage.getItem('sg-city') || 'Gaziantep';
-  const country = localStorage.getItem('sg-country') || 'Türkiye';
+  const country = localStorage.getItem('sg-country') || 'Turkey';
   const method = localStorage.getItem('sg-method') || '13';
-  $('locationLabel').textContent = city + ', ' + country;
+  $('locationLabel').textContent = city + ', ' + (country === 'Turkey' ? 'Türkiye' : country);
   $('refreshBtn').textContent = '…';
   try {
     const date = new Date();
@@ -56,11 +60,10 @@ async function loadTimes() {
     const response = await fetch(url);
     if (!response.ok) throw new Error('Prayer time service unavailable');
     const json = await response.json();
-    if (json.code !== 200) throw new Error('Could not load prayer times');
+    if (json.code !== 200 || !json.data?.timings) throw new Error('Could not load prayer times');
     const data = json.data;
     schedule = names.map(name => ({name,time:cleanTime(data.timings[name]),date:todayAt(data.timings[name])}));
-    nextIndex = schedule.findIndex(p => p.date > new Date());
-    if (nextIndex < 0) nextIndex = 0;
+    nextIndex = nextPrayerIndex(new Date());
     $('hijriDate').textContent = data.date.hijri.day + ' ' + data.date.hijri.month.en + ' ' + data.date.hijri.year + ' AH';
     renderPrayerCards(); tick();
     showToast('Prayer times updated');
@@ -72,7 +75,7 @@ async function loadTimes() {
 $('refreshBtn').addEventListener('click',loadTimes);
 $('settingsBtn').addEventListener('click',() => {
   $('cityInput').value = localStorage.getItem('sg-city') || 'Gaziantep';
-  $('countryInput').value = localStorage.getItem('sg-country') || 'Türkiye';
+  $('countryInput').value = localStorage.getItem('sg-country') || 'Turkey';
   $('methodInput').value = localStorage.getItem('sg-method') || '13';
   $('settingsDialog').showModal();
 });
