@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <title>Salaat Glass</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <aside class="sidebar glass">
+    <div class="brand"><div class="brand-mark">۞</div><span>SALAAT<br><b>GLASS</b></span></div>
+    <nav>
+      <button class="nav-item active" data-view="today"><span>◷</span>Today</button>
+      <button class="nav-item" data-view="qibla"><span>⌖</span>Qibla</button>
+      <button class="nav-item" data-view="adhkar"><span>✧</span>Adhkar</button>
+      <button class="nav-item" data-view="calendar"><span>▦</span>Calendar</button>
+    </nav>
+    <div class="side-bottom"><button class="nav-item" id="settingsBtn"><span>⚙</span>Settings</button><div class="mini-status"><i></i> Prayer times online</div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow" id="weekday">YOUR DAILY COMPANION</div><div class="date-line" id="fullDate">Loading date…</div></div>
+      <div class="top-actions"><span class="location-pill">⌖ <span id="locationLabel">Şahinbey, Türkiye</span></span><button class="round-btn" id="refreshBtn" title="Refresh prayer times">↻</button></div>
+    </header>
+
+    <section class="hero glass">
+      <div class="hero-copy"><div class="eyebrow">NEXT PRAYER</div><h1 id="nextPrayer">Maghrib</h1><p id="nextHint">A moment to pause, breathe and reconnect.</p>
+        <div class="countdown-wrap"><span class="countdown-label">TIME REMAINING</span><div class="countdown" id="countdown">--:--:--</div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="moon"></div><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="mosque"><div class="dome"></div><div class="minaret m1"></div><div class="minaret m2"></div><div class="building"></div><div class="door"></div></div><div class="horizon"></div></div>
+      <div class="hero-foot"><span>✦ &nbsp; A little space for your soul</span><span id="hijriDate">Hijri date</span></div>
+    </section>
+
+    <div class="section-heading"><div><div class="eyebrow">YOUR DAILY RHYTHM</div><h2>Prayer times</h2></div><span class="live-tag"><i></i> LIVE SCHEDULE</span></div>
+    <section class="prayer-grid" id="prayerGrid">
+      <article class="prayer-card glass"><span class="prayer-symbol">☼</span><span class="prayer-name">Fajr</span><strong>--:--</strong><small>DAWN</small></article>
+      <article class="prayer-card glass"><span class="prayer-symbol">◉</span><span class="prayer-name">Sunrise</span><strong>--:--</strong><small> SUNRISE</small></article>
+      <article class="prayer-card glass"><span class="prayer-symbol">☀</span><span class="prayer-name">Dhuhr</span><strong>--:--</strong><small>NOON</small></article>
+      <article class="prayer-card glass"><span class="prayer-symbol">◒</span><span class="prayer-name">Asr</span><strong>--:--</strong><small>AFTERNOON</small></article>
+      <article class="prayer-card glass"><span class="prayer-symbol">☾</span><span class="prayer-name">Maghrib</span><strong>--:--</strong><small>SUNSET</small></article>
+      <article class="prayer-card glass"><span class="prayer-symbol">✦</span><span class="prayer-name">Isha</span><strong>--:--</strong><small>NIGHT</small></article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="quote-card glass"><div class="card-top"><span class="eyebrow">A VERSE TO REFLECT ON</span><span class="spark">✧</span></div><blockquote>“Indeed, in the remembrance of Allah do hearts find rest.”</blockquote><div class="quote-source">QUR’AN · AR-RA‘D 13:28</div></article>
+      <article class="quote-card glass dhikr-card"><div class="card-top"><span class="eyebrow">DAILY DHIKR</span><span class="spark">✧</span></div><div class="arabic" lang="ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div><p>SubhanAllahi wa bihamdihi</p><div class="dhikr-bottom"><span>Glory and praise be to Allah</span><button id="dhikrBtn">Count <b id="dhikrCount">0</b> +</button></div></article>
+    </section>
+    <footer>Made with care · <span id="appVersion">Salaat Glass</span></footer>
+  </main>
+
+  <dialog id="settingsDialog" class="settings glass">
+    <form method="dialog" id="settingsForm"><div class="dialog-head"><div><div class="eyebrow">PERSONALISE YOUR EXPERIENCE</div><h2>Settings</h2></div><button class="round-btn close-btn" aria-label="Close">×</button></div>
+      <label>City<input id="cityInput" value="Gaziantep" autocomplete="off"></label>
+      <label>Country<input id="countryInput" value="Türkiye" autocomplete="off"></label>
+      <label>Calculation method<select id="methodInput"><option value="13">Diyanet İşleri Başkanlığı</option><option value="3">Muslim World League</option><option value="2">ISNA</option><option value="4">Umm Al-Qura</option><option value="5">Egyptian General Authority</option></select></label>
+      <p class="settings-note">Prayer times are retrieved from AlAdhan. Choose the method used by your local authority.</p>
+      <button class="save-btn" id="saveSettings" type="button">Save preferences</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
