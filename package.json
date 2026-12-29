@@ -1,0 +1,24 @@
+{
+  "name": "salaat-glass",
+  "version": "1.0.0",
+  "description": "A modern Liquid Glass prayer companion for Windows",
+  "main": "src/main.js",
+  "author": "yaseentm",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.yaseentm.salaatglass",
+    "productName": "Salaat Glass",
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["nsis"], "artifactName": "Salaat-Glass-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  }
+}
